@@ -8,14 +8,13 @@ export default {
     extend: {
       colors: {
         ecusol: {
-          primario: '#003366',    // Azul oscuro
-          secundario: '#D4AF37',  // Dorado
-          acento: '#F4F7FA',      // Blanco azulado
-          texto: '#1A1A1A',       // Negro suave
-          rojo: '#D32F2F',
-          verde: '#388E3C',
-          
-          // AGREGADOS PARA SOLUCIONAR TU ERROR:
+          primario: '#003366',    // Azul Banco Profundo
+          secundario: '#D4AF37',  // Dorado Elegante
+          fondo: '#F4F6F8',       // Gris azulado muy suave para fondos
+          texto: '#1F2937',       // Gris oscuro para lectura
+          rojo: '#DC2626',
+          verde: '#16A34A',
+           // AGREGADOS PARA SOLUCIONAR TU ERROR:
           'gris-claro': '#F3F4F6', // Gris muy suave para fondos
           'gris-oscuro': '#374151' // Gris oscuro para textos secundarios
         }

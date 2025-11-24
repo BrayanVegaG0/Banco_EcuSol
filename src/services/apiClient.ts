@@ -1,9 +1,10 @@
-import { useCajeroStore } from "@/store/useCajeroStore";
+//src/services/apiClient.ts
+import { useVentanillaStore } from "@/store/useVentanillaStore";
 
 const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const apiClient = async <T>(endpoint: string, options: RequestInit = {}): Promise<T> => {
-  const { token, logout } = useCajeroStore.getState();
+  const { token, logout } = useVentanillaStore.getState();
 
   const headers = {
     'Content-Type': 'application/json',
@@ -17,19 +18,18 @@ export const apiClient = async <T>(endpoint: string, options: RequestInit = {}):
       headers,
     });
 
-    // 1. Leer texto crudo UNA SOLA VEZ para evitar "body stream already read"
     const rawResponse = await response.text();
 
-    // 2. Manejo de sesión expirada (401/403)
-    if ((response.status === 401 || response.status === 403) && !endpoint.includes('/auth/login-cajero')) {
+    // Manejo de sesión expirada (401/403)
+    // Evitamos redirigir si estamos en el login
+    if ((response.status === 401 || response.status === 403) && !endpoint.includes('/login/ventanilla')) {
       logout();
-      window.location.href = '/'; // Redirigir al login del cajero
-      throw new Error('Su sesión ha expirado.');
+      window.location.href = '/'; 
+      throw new Error('Sesión de empleado expirada.');
     }
 
-    // 3. Si hay error del servidor (400, 500, etc)
     if (!response.ok) {
-      let errorMessage = 'Ocurrió un error inesperado';
+      let errorMessage = 'Error en el sistema';
       try {
         const errorJson = JSON.parse(rawResponse);
         if (errorJson.message) errorMessage = errorJson.message;
@@ -39,12 +39,9 @@ export const apiClient = async <T>(endpoint: string, options: RequestInit = {}):
       throw new Error(errorMessage);
     }
 
-    // 4. Respuesta exitosa
     try {
-        // Si el string está vacío, devolvemos objeto vacío, si no, parseamos
         return rawResponse ? JSON.parse(rawResponse) : ({} as T);
     } catch {
-        // Si es texto plano (ej: "Operación exitosa"), lo devolvemos tal cual
         return rawResponse as unknown as T;
     }
 

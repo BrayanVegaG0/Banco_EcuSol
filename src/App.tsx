@@ -1,31 +1,47 @@
-import { Routes, Route, Navigate } from 'react-router-dom'; // SIN BrowserRouter
+//src/App.tsx
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { useCajeroStore } from '@/store/useCajeroStore';
+import { useVentanillaStore } from '@/store/useVentanillaStore';
 
-import LoginCajero from '@/pages/LoginCajero';
-import MenuCajero from '@/pages/MenuCajero';
-// OperacionCajero YA NO SE USA, bórralo de los imports si quieres
+import LoginEmpleado from '@/pages/LoginEmpleado';
+import DashboardVentanilla from '@/pages/DashboardVentanilla';
 
+// Componente para proteger rutas (Solo empleados logueados)
 const RutaPrivada = ({ children }: { children: JSX.Element }) => {
-  const token = useCajeroStore(state => state.token);
+  const token = useVentanillaStore(state => state.token);
   return token ? children : <Navigate to="/" />;
 };
 
 function App() {
   return (
     <>
+      {/* ELIMINADO: <BrowserRouter> (Ya está en main.tsx) */}
+      
       <Routes>
-        <Route path="/" element={<LoginCajero />} />
-        <Route path="/menu" element={
-          <RutaPrivada><MenuCajero /></RutaPrivada>
+        {/* Login es la ruta pública inicial */}
+        <Route path="/" element={<LoginEmpleado />} />
+        
+        {/* Dashboard protegido */}
+        <Route path="/dashboard" element={
+          <RutaPrivada><DashboardVentanilla /></RutaPrivada>
         } />
+        
+        {/* Cualquier ruta desconocida redirige al login */}
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
 
+      {/* Notificaciones Globales */}
       <Toaster position="top-right" toastOptions={{
          duration: 4000,
-         style: { background: '#333', color: '#fff' }
+         style: { 
+           background: '#1F2937', 
+           color: '#fff',
+           borderRadius: '12px',
+           padding: '16px'
+         }
       }}/>
+      
+      {/* ELIMINADO: </BrowserRouter> */}
     </>
   );
 }

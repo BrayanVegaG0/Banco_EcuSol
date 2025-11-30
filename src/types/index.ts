@@ -1,81 +1,38 @@
-//VENTANILLA: src/types/index.ts
-
-// --- AUTH ---
+//ubicacion: src/types/index.ts
+// Auth
 export interface AuthResponse {
   token: string;
-  nombreSucursal?: string;
-  sucursalId?: number;
+  nombreSucursal: string;
+  sucursalId: number;
 }
 
-export interface Usuario {
-  sub: string; 
-  userId: number;
-  nombre?: string;
-}
-
-// --- MODELOS ---
-export interface CuentaDTO {
-  cuentaId: number;
-  numeroCuenta: string;
-  saldo: number;
-  estado: string;
-  tipoCuentaId: number;
-  tipoTexto?: string; 
-}
-
-// Para la lista de cuentas en ventanilla
+// Cliente y Cuentas
 export interface CuentaResumenDTO {
   numeroCuenta: string;
-  tipo: string;
+  tipo: string; // "Ahorros" / "Corriente"
   saldo: number;
   estado: string;
 }
 
-// Info completa del cliente en Ventanilla
 export interface ResumenClienteDTO {
-  nombres: string;
+  clienteId: number;
+  nombres: string; // Nombres + Apellidos
   cedula: string;
-  email: string;
-  estado: string; // 'ACTIVA' | 'INACTIVA'
+  estado: string;
   cuentas: CuentaResumenDTO[];
 }
 
+// Info para validar destino
 export interface InfoCuentaDTO {
-  numeroCuenta: string;
-  titular: string;
-  saldo: number;
-  tipo: string;
+    numeroCuenta: string;
+    nombreCompleto: string; // Ojo: En Java le pusimos nombreCompleto
+    tipoCuenta: string;
 }
 
-export interface MovimientoDTO {
-  fecha: string;
-  tipo: 'C' | 'D';
-  monto: number;
-  saldoNuevo: number;
-  descripcion?: string; 
-}
-
-export interface DestinatarioDTO {
-  numeroCuenta: string;
-  nombreTitular: string;
-  cedulaParcial: string;
-}
-
-// --- REQUESTS ---
-export interface TransferenciaRequest {
-  cuentaOrigen: string;
-  cuentaDestino: string;
-  monto: number;
-  descripcion: string;
-}
-
+// Operaciones
 export interface VentanillaOpDTO {
   numeroCuentaOrigen: string;
-  numeroCuentaDestino?: string;
+  numeroCuentaDestino?: string; // Solo para transferencias
   monto: number;
   descripcion: string;
 }
-
-// Compatibilidad
-export type Cuenta = CuentaDTO;
-export type Movimiento = MovimientoDTO;
